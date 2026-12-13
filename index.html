@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Volta Games · Studio de jeux vidéo</title>
+    <meta name="claude:search" content="Site vitrine d'un studio indépendant de jeux vidéo, sur fond nuit violette avec un carrousel d'illustrations. On y parcourt un catalogue filtrable de jeux (tower defense, hack-and-slash, beat'em up), des fiches détaillées, et deux projets en construction animés en pixel art et en fil de fer 3D. Façon site d'éditeur de jeux." />
+    <meta
+      name="description"
+      content="Volta Games, studio indépendant de jeux vidéo. Kyridril - The Last Bastion, Kyridril - Erynd Var, The Last Rewind, et les Chroniques de Valemont en production."
+    />
+    <meta name="theme-color" content="#08060f" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Volta Games · Des mondes qui frappent fort" />
+    <meta
+      property="og:description"
+      content="Tower defense, hack-and-slash, beat'em up… et deux Chroniques de Valemont en construction."
+    />
+    <meta property="og:image" content="assets/games/bastion/key.webp" />
+    <link rel="icon" href="assets/img/bolt.webp" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Anton&family=Barlow+Condensed:wght@600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/site.css" />
+    <script>
+      document.documentElement.classList.add('js');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches)
+        document.documentElement.classList.add('rm');
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#jeux">Aller au contenu</a>
+
+    <!-- ═════════ Préchargeur : l'éclair se dessine, puis claque ═════════ -->
+    <div class="loader" id="loader" aria-hidden="true">
+      <svg class="loader-bolt" viewBox="0 0 64 64">
+        <path d="M37 4 13 36h15l-4 24 27-34H35z" />
+      </svg>
+      <div class="loader-count mono"><span id="loaderNum">00</span>%</div>
+      <div class="loader-word">volta <span>games</span></div>
+    </div>
+
+    <div class="cursor" id="cursor" aria-hidden="true"></div>
+
+    <!-- ═════════ Navigation ═════════ -->
+    <header class="nav" id="nav">
+      <a class="nav-brand" href="#top" aria-label="Volta Games, accueil">
+        <img src="assets/img/volta-logo.webp" alt="" width="294" height="97" />
+      </a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#jeux">Jeux</a>
+        <a href="#valemont">En construction</a>
+        <a href="#univers">Univers</a>
+        <a href="#studio">Studio</a>
+      </nav>
+      <div class="nav-right">
+        <span class="nav-status mono"><i></i>3 jeux jouables</span>
+        <a class="btn btn-volt btn-sm" href="#jouer">Jouer <b aria-hidden="true">→</b></a>
+        <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </header>
+    <div class="drawer" id="drawer" hidden>
+      <a href="#jeux">Jeux</a>
+      <a href="#valemont">En construction</a>
+      <a href="#univers">Univers</a>
+      <a href="#studio">Studio</a>
+      <a href="#jouer">Jouer</a>
+    </div>
+
+    <main id="top">
+      <!-- ═════════ Hero : carrousel des titres phares ═════════ -->
+      <section class="hero" id="hero" aria-roledescription="carrousel" aria-label="Jeux à la une">
+        <h1 class="sr-only">Volta Games, studio de jeux vidéo</h1>
+        <div class="hero-slides" id="heroSlides"></div>
+        <div class="hero-grain" aria-hidden="true"></div>
+        <div class="hero-vignette" aria-hidden="true"></div>
+        <div class="hero-copy" id="heroCopy" aria-live="polite"></div>
+        <div class="hero-tabs" id="heroTabs" role="tablist"></div>
+        <div class="hero-scroll mono" aria-hidden="true"><span></span>Défiler</div>
+      </section>
+
+      <!-- ═════════ Bandeau défilant ═════════ -->
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track">
+          <span>Tower defense</span><i>⚡</i><span>Hack-and-slash</span><i>⚡</i
+          ><span>Beat'em up coop</span><i>⚡</i><span>Action-RPG</span><i>⚡</i
+          ><span>Troisième personne</span><i>⚡</i><span>Navigateur · Mobile · PC</span><i>⚡</i>
+          <span>Tower defense</span><i>⚡</i><span>Hack-and-slash</span><i>⚡</i
+          ><span>Beat'em up coop</span><i>⚡</i><span>Action-RPG</span><i>⚡</i
+          ><span>Troisième personne</span><i>⚡</i><span>Navigateur · Mobile · PC</span><i>⚡</i>
+        </div>
+      </div>
+
+      <!-- ═════════ Catalogue ═════════ -->
+      <section class="section games" id="jeux">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <p class="eyebrow">01 · Catalogue</p>
+            <h2 class="h2">Nos jeux</h2>
+            <p class="lead">
+              Des mondes nerveux, lisibles, qui se lancent en un clic dans le navigateur. Trois
+              titres jouables aujourd'hui, un quatrième en chantier.
+            </p>
+          </div>
+          <div class="filters reveal" role="toolbar" aria-label="Filtrer les jeux">
+            <button class="chip is-on" data-filter="all">Tous <em id="countAll"></em></button>
+            <button class="chip" data-filter="live">Jouables <em id="countLive"></em></button>
+            <button class="chip" data-filter="dev">En développement <em id="countDev"></em></button>
+            <button class="chip" data-filter="kyridril">Univers Kyridril</button>
+          </div>
+          <div class="grid" id="grid"></div>
+        </div>
+      </section>
+
+      <!-- ═════════ Les Chroniques de Valemont : en construction ═════════ -->
+      <section class="section forge" id="valemont">
+        <div class="forge-bg" aria-hidden="true"><canvas id="sparks"></canvas></div>
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <p class="eyebrow eyebrow-amber">02 · En construction</p>
+            <h2 class="h2">Les Chroniques<br />de <span class="amber">Valemont</span></h2>
+            <p class="lead">
+              Une cité fortifiée de Kyridril, ses quartiers, ses ruelles, ses ateliers. Valemont
+              Chronicles y bâtit un <strong>action-RPG</strong> en <strong>3D à la troisième
+              personne</strong>, sous Unreal Engine 5.
+            </p>
+          </div>
+
+          <div class="districts reveal" aria-label="Les quartiers de Valemont">
+            <span class="mono">Quartiers en chantier</span>
+            <ul>
+              <li>Haute-Citadelle</li>
+              <li>Quartier des Artisans</li>
+              <li class="soon">Huit quartiers au plan</li>
+            </ul>
+          </div>
+
+          <div class="projects" id="projects"></div>
+        </div>
+      </section>
+
+      <!-- ═════════ Univers ═════════ -->
+      <section class="section universe" id="univers">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <p class="eyebrow">03 · Univers</p>
+            <h2 class="h2">Deux mondes,<br />une même énergie</h2>
+          </div>
+          <div class="worlds">
+            <article class="world reveal" style="--w: #d9a23f">
+              <img src="assets/games/bastion/royaume.webp" alt="" loading="lazy" />
+              <div class="world-body">
+                <p class="mono">Fantasy · 3 jeux</p>
+                <h3>Kyridril</h3>
+                <p>
+                  Un royaume rongé par la corruption. Ses bastions tombent, ses chevaliers
+                  reprennent l'épée, et dans la cité de Valemont, chaque ruelle cache une histoire.
+                </p>
+                <ol class="world-list">
+                  <li><b>The Last Bastion</b><span>Tower defense 3D</span></li>
+                  <li><b>Erynd Var</b><span>Hack-and-slash</span></li>
+                  <li><b>Valemont Chronicles</b><span>Action-RPG · TPS</span></li>
+                </ol>
+              </div>
+            </article>
+            <article class="world reveal d1" style="--w: #3de0d0">
+              <img src="assets/games/rewind/ferrailles.webp" alt="" loading="lazy" />
+              <div class="world-body">
+                <p class="mono">Rétro-futur · 1 jeu</p>
+                <h3>Ashes City</h3>
+                <p>
+                  Une Déchirure a fracturé le temps. Des morceaux d'époques se sont échoués les uns
+                  sur les autres : 2049, années 80, Antiquité… Les Égarés s'y battent pour rentrer
+                  chez eux.
+                </p>
+                <ol class="world-list">
+                  <li><b>The Last Rewind</b><span>Beat'em up coop</span></li>
+                </ol>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═════════ Studio ═════════ -->
+      <section class="section studio" id="studio">
+        <div class="wrap">
+          <p class="eyebrow reveal">04 · Le studio</p>
+          <p class="manifesto" id="manifesto">
+            Volta Games fabrique des jeux qui se lancent en un clic, se lisent en une seconde et se
+            jouent partout. Pas d'installation, pas de friction : de l'énergie pure, du premier coup
+            d'épée au dernier boss.
+          </p>
+
+          <div class="stats">
+            <div class="stat reveal"><b data-count="4">0</b><span>projets</span></div>
+            <div class="stat reveal d1"><b data-count="3">0</b><span>jeux jouables</span></div>
+            <div class="stat reveal d2"><b data-count="100">0</b><span>vagues à tenir</span></div>
+            <div class="stat reveal d3"><b data-count="50">0</b><span>arènes à franchir</span></div>
+          </div>
+
+          <div class="pillars">
+            <article class="pillar reveal">
+              <span class="pillar-n mono">A</span>
+              <h3>Jouable tout de suite</h3>
+              <p>
+                Chaque jeu tourne dans le navigateur, s'installe comme une application et garde la
+                partie en mémoire.
+              </p>
+            </article>
+            <article class="pillar reveal d1">
+              <span class="pillar-n mono">B</span>
+              <h3>Lisible en une seconde</h3>
+              <p>
+                Chaque attaque s'annonce, chaque menace se voit. On apprend en jouant, sur
+                téléphone comme au clavier.
+              </p>
+            </article>
+            <article class="pillar reveal d2">
+              <span class="pillar-n mono">C</span>
+              <h3>Le bon moteur pour chaque jeu</h3>
+              <p>
+                Three.js pour la 3D web, Godot pour le pixel art HD, Unreal Engine 5 pour la
+                troisième personne.
+              </p>
+            </article>
+          </div>
+
+          <div class="engines reveal" aria-label="Moteurs utilisés">
+            <span>Three.js</span><span>Godot 4</span><span>Unreal Engine 5</span
+            ><span>TypeScript</span><span>PWA</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═════════ Appel final ═════════ -->
+      <section class="section play" id="jouer">
+        <div class="play-glow" aria-hidden="true"></div>
+        <div class="wrap">
+          <div class="sec-head center reveal">
+            <p class="eyebrow">Prêt ?</p>
+            <h2 class="h2 h2-xl">Choisis ton<br /><span class="volt-text">combat</span></h2>
+          </div>
+          <div class="play-row" id="playRow"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-in">
+        <div>
+          <img src="assets/img/volta-logo.webp" alt="Volta Games" width="147" height="48" />
+          <p>Studio indépendant de jeux vidéo.</p>
+        </div>
+        <nav aria-label="Jeux">
+          <p class="mono">Jeux</p>
+          <a href="https://kyridril.com" target="_blank" rel="noopener">Kyridril - The Last Bastion</a>
+          <a href="https://floflow87.github.io/Kyridril-Erynd-Var/" target="_blank" rel="noopener"
+            >Kyridril - Erynd Var</a
+          >
+          <a href="https://www.thelastrewind.com" target="_blank" rel="noopener">The Last Rewind</a>
+        </nav>
+        <nav aria-label="En construction">
+          <p class="mono">En construction</p>
+          <a href="#valemont">Valemont Chronicles</a>
+        </nav>
+      </div>
+      <div class="wrap footer-base mono">
+        <span>© 2026 Volta Games</span>
+        <a href="#top">Haut de page ↑</a>
+      </div>
+    </footer>
+
+    <!-- ═════════ Fiche de jeu ═════════ -->
+    <dialog class="sheet" id="sheet" aria-labelledby="sheetTitle">
+      <div class="sheet-in" id="sheetIn"></div>
+    </dialog>
+
+    <script src="js/site.js"></script>
+  </body>
+</html>
