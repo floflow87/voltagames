@@ -475,6 +475,33 @@
     setInterval(tick, 1000);
   }
 
+  /* ───────────────────────── Pile d'images (studio) ───────────────────────── */
+  function initStack() {
+    const box = $('#indieStack');
+    if (!box) return;
+    let order = [...box.querySelectorAll('.stack-card')];
+    const paint = () => order.forEach((c, i) => c.style.setProperty('--i', Math.min(i, 5)));
+    paint();
+    let busy = false;
+    const next = () => {
+      if (busy) return;
+      busy = true;
+      const top = order[0];
+      top.classList.add('out');
+      setTimeout(() => {
+        order = [...order.slice(1), top];
+        top.classList.remove('out');
+        paint();
+        busy = false;
+      }, 650);
+    };
+    box.addEventListener('click', next);
+    if (RM) return;
+    let timer = setInterval(next, 3800);
+    box.addEventListener('mouseenter', () => clearInterval(timer));
+    box.addEventListener('mouseleave', () => (timer = setInterval(next, 3800)));
+  }
+
   /* ───────────────────────── Appel final ───────────────────────── */
   function initPlayRow() {
     const row = $('#playRow');
@@ -854,6 +881,7 @@
   initSheet();
   initProjects();
   initPlayRow();
+  initStack();
   initNav();
   initReveal();
   initManifesto();
