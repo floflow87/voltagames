@@ -197,7 +197,7 @@
     const copyBox = $('#heroCopy');
     const tabsBox = $('#heroTabs');
     const hero = $('#hero');
-    const featured = [GAMES[0], GAMES[1], GAMES[2], GAMES[3]];
+    const featured = [GAMES[2], GAMES[1], GAMES[0], GAMES[3]];
     const DUR = 7000;
     hero.style.setProperty('--dur', DUR + 'ms');
 
