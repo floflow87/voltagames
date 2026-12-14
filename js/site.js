@@ -23,6 +23,7 @@
       genre: 'Tower defense 3D',
       accent: '#e6b450',
       logo: G + 'bastion/logo.webp',
+      playLogoW: '96%',
       key: G + 'bastion/key.webp',
       thumb: G + 'bastion/key.webp',
       tagline: 'Tenez la citadelle de Kyridril pendant cent vagues.',
@@ -58,6 +59,7 @@
       genre: 'Hack-and-slash mobile',
       accent: '#b765ff',
       logo: G + 'erynd/logo.webp',
+      playLogoW: '67.5%',
       key: G + 'erynd/key.webp',
       thumb: G + 'erynd/key.webp',
       tagline: 'Cinquante arènes. Cinq seigneurs. Un capitaine qui marche encore.',
@@ -478,7 +480,7 @@
     const row = $('#playRow');
     GAMES.filter((g) => g.status === 'live').forEach((g, i) => {
       row.append(
-        el(`<a class="play-card reveal d${i}" href="${g.play}" target="_blank" rel="noopener" style="--accent:${g.accent};--pos:${g.playPos || 'center'}" aria-label="Jouer à ${esc(g.title)}">
+        el(`<a class="play-card reveal d${i}" href="${g.play}" target="_blank" rel="noopener" style="--accent:${g.accent};--pos:${g.playPos || 'center'};--logo-w:${g.playLogoW || '88%'}" aria-label="Jouer à ${esc(g.title)}">
           <img class="play-art" src="${g.key}" alt="" loading="lazy" />
           <div class="play-brand">${brand(g, 'play-logo')}</div>
           <span class="pill play-pill">${esc(g.genre)}<em aria-hidden="true">→</em></span>
