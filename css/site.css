@@ -1774,6 +1774,7 @@ ul {
 }
 .play-logo {
   width: var(--logo-w, 88%);
+  margin-top: var(--logo-y, 0px);
   max-height: none;
   object-fit: contain;
   filter: drop-shadow(0 8px 22px rgba(0, 0, 0, 0.85));
