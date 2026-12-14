@@ -1869,11 +1869,14 @@ ul {
 .indie-visual {
   position: relative;
   margin: 0;
-  aspect-ratio: 16 / 9;
+  --slant: clamp(28px, 4vw, 56px);
+  aspect-ratio: 16 / 9.6;
   overflow: hidden;
   background: #0d0a18;
-  box-shadow: 0 30px 80px rgba(16, 4, 60, 0.55);
+  clip-path: polygon(var(--slant) 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+  transition: transform 0.6s var(--ease);
 }
+
 .indie-visual img {
   position: absolute;
   inset: 0;
@@ -1900,7 +1903,7 @@ ul {
 }
 .indie-visual figcaption {
   position: absolute;
-  left: 28px;
+  left: calc(var(--slant) + 8px);
   bottom: 22px;
   z-index: 1;
   font-family: 'Anton', var(--display);
