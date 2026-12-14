@@ -95,6 +95,7 @@
       wordmark: ['The Last ', 'Rewind', 'The Lost of Ashes City'],
       tlrLogo: true,
       key: G + 'rewind/key.webp',
+      playPos: '46% center',
       thumb: G + 'rewind/key.webp',
       tagline: 'Des légendes arrachées à leur époque, une ville prisonnière du temps.',
       pitch:
@@ -477,10 +478,10 @@
     const row = $('#playRow');
     GAMES.filter((g) => g.status === 'live').forEach((g, i) => {
       row.append(
-        el(`<a class="play-card reveal d${i}" href="${g.play}" target="_blank" rel="noopener" style="--accent:${g.accent}">
-          <img src="${g.gallery[0]}" alt="" loading="lazy" />
-          <b>${esc(g.short)}</b>
-          <span>${esc(g.genre)}<em aria-hidden="true">→</em></span>
+        el(`<a class="play-card reveal d${i}" href="${g.play}" target="_blank" rel="noopener" style="--accent:${g.accent};--pos:${g.playPos || 'center'}" aria-label="Jouer à ${esc(g.title)}">
+          <img class="play-art" src="${g.key}" alt="" loading="lazy" />
+          <div class="play-brand">${brand(g, 'play-logo')}</div>
+          <span class="pill play-pill">${esc(g.genre)}<em aria-hidden="true">→</em></span>
         </a>`),
       );
     });
